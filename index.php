@@ -8,9 +8,7 @@ $storage = storage_path('tasks.json');
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 
-// ---------------------------------------------------
 // ROUTES
-// ---------------------------------------------------
 
 if ($uri === '/add' && $method === 'GET') {
     $csrf = generate_csrf();
@@ -104,17 +102,16 @@ echo 'Not found';
 app_exit();
 
 
-// ---------------------------------------------------
-// VIEW HELPERS
-// ---------------------------------------------------
+
+// VIEW
 
 function esc($s){
     return htmlspecialchars($s ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-// ===================================================
-// RENDER: ADD FORM (DARK MODE + MENU)
-// ===================================================
+
+// RENDER: ADD FORM 
+
 function render_form($vals, $errors, $csrf){
     header('Content-Type: text/html; charset=utf-8');
 ?>
@@ -190,9 +187,9 @@ function render_form($vals, $errors, $csrf){
 <?php
 }
 
-// ===================================================
-// RENDER: LIST PAGE (CENTERED DARK THEME + MENU)
-// ===================================================
+
+// RENDER LIST PAGE
+
 function render_list($tasks, $totalCount){
     header('Content-Type: text/html; charset=utf-8');
     $csrf = generate_csrf();
